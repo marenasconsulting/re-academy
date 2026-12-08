@@ -10,7 +10,7 @@ const playable = lessons.filter((l): l is AvailableLesson => l.status === 'avail
 
 test('Inhalte haben eindeutige IDs und gültige Quizantworten', () => {
  expect(categories).toHaveLength(4)
- expect(playable).toHaveLength(16)
+ expect(playable).toHaveLength(18)
  expect(knowledge).toHaveLength(19)
  expect(sources).toHaveLength(4)
  const ids = new Set<string>()
@@ -28,6 +28,11 @@ test('Inhalte haben eindeutige IDs und gültige Quizantworten', () => {
    expect(sources.some(s => s.id === source.documentId)).toBe(true)
    expect(source.locator.length).toBeGreaterThan(0)
   }
+  for (const relatedId of l.relatedContentIds ?? []) {
+   expect(relatedId).not.toBe(l.id)
+   expect(lessons.some(item => item.id === relatedId && item.status === 'available')).toBe(true)
+  }
+  expect(new Set(l.relatedContentIds).size).toBe((l.relatedContentIds ?? []).length)
   if (l.format === 'knowledge') {
    expect(l).not.toHaveProperty('quiz')
    continue
@@ -99,7 +104,7 @@ test('Fehlende und geplante Inhalte werden abgefangen', async ({ page }) => {
 })
 
 test('Kein horizontales Überlaufen auf den zentralen Seiten', async ({ page }) => {
- for (const route of ['/', '/kategorien/requirements-engineering', '/lektionen/re-einfuehrung', '/lektionen/api-grundlagen/quiz', '/kategorien/re-praxis#tools-methoden', '/lektionen/uml-use-cases', '/lektionen/roadmap-item-prozess']) {
+ for (const route of ['/', '/kategorien/requirements-engineering', '/lektionen/re-einfuehrung', '/lektionen/api-grundlagen/quiz', '/kategorien/re-praxis#tools-methoden', '/lektionen/uml-use-cases', '/lektionen/roadmap-item-prozess', '/lektionen/user-stories', '/lektionen/akzeptanzkriterien', '/lektionen/user-stories-schneiden']) {
   await page.goto(route)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
  }
@@ -147,11 +152,35 @@ test('Alle Wissensartikel sind lesbar und haben weder Quiz noch Quizroute', asyn
 
 test('Dashboard zählt Wissen und Lektionen separat und verlinkt den Wissensbereich', async ({ page }) => {
  await page.goto('/')
- await expect(page.locator('.facts')).toContainText('16')
+ await expect(page.locator('.facts')).toContainText('18')
  const practice = page.locator('.category-card').filter({ has: page.getByRole('heading', { name: 'RE-Praxiswissen', exact: true }) })
- await expect(practice).toContainText('2 Lektionen verfügbar')
+ await expect(practice).toContainText('4 Lektionen verfügbar')
  await expect(practice).toContainText('19 Wissensartikel')
  await practice.getByRole('link').click()
  await page.getByRole('link', { name: 'Zu Tools & Methoden' }).click()
  await expect(page).toHaveURL('/kategorien/re-praxis#tools-methoden')
+})
+
+
+test('Story-Vertiefungen sind verknüpft und Wissen bleibt ohne Quiz', async ({ page }) => {
+ await page.goto('/lektionen/user-stories')
+ await expect(page.getByRole('heading', { name: 'Wozu dient eine User Story?' })).toBeVisible()
+ await expect(page.getByRole('heading', { name: 'Welche Formulierungsvarianten gibt es?' })).toBeVisible()
+ await expect(page.getByRole('heading', { name: 'Eine gute Story erkennen: INVEST' })).toBeVisible()
+ await expect(page.getByRole('heading', { name: 'Woran erkennst du eine vorgegebene Lösung?' })).toBeVisible()
+ const related = page.getByRole('navigation', { name: 'Passend dazu' })
+ await related.getByRole('link', { name: 'Überprüfbare Akzeptanzkriterien formulieren' }).click()
+ await expect(page.getByRole('heading', { level: 1 })).toHaveText('Überprüfbare Akzeptanzkriterien formulieren')
+ await expect(page.getByRole('heading', { name: 'Formulierungsweg 1: regelbasierte Checkliste' })).toBeVisible()
+ await expect(page.getByRole('heading', { name: 'Formulierungsweg 2: szenariobasiert' })).toBeVisible()
+ await related.getByRole('link', { name: 'Gherkin: Verhalten als Szenario beschreiben' }).click()
+ await expect(page.locator('.lesson-meta')).toContainText('Wissen ohne Quiz')
+ await expect(page.getByRole('link', { name: 'Quiz starten' })).toHaveCount(0)
+ await page.goto('/lektionen/user-stories')
+ await related.getByRole('link', { name: 'Zu große User Stories sinnvoll teilen' }).focus()
+ await page.keyboard.press('Enter')
+ await expect(page.getByRole('heading', { level: 1 })).toHaveText('Zu große User Stories sinnvoll teilen')
+ await expect(page.getByRole('heading', { name: 'Vertikal statt nach technischen Schichten' })).toBeVisible()
+ await related.getByRole('link', { name: 'User Story Mapping mit Avion oder Whiteboard' }).click()
+ await expect(page.locator('.lesson-meta')).toContainText('Wissen ohne Quiz')
 })

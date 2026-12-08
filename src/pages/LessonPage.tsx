@@ -9,6 +9,10 @@ export function LessonPage() {
  if (lesson.status !== 'available') return <NotFound planned />
  const category = categories.find(c => c.id === lesson.categoryId)
  const knowledge = lesson.format === 'knowledge'
+ const relatedContent = (lesson.relatedContentIds ?? []).flatMap(id => {
+  const content = lessons.find(item => item.id === id && item.status === 'available')
+  return content ? [content] : []
+ })
  const back = `/kategorien/${lesson.categoryId}${knowledge ? '#tools-methoden' : ''}`
  return <div className="reading-layout">
   <Link className="back-link" to={back}><ArrowLeft size={16} /> {category?.title}</Link>
@@ -22,6 +26,7 @@ export function LessonPage() {
    <section className="takeaway"><Check size={22} /><div><h2>Das nimmst du mit</h2><p>{lesson.takeaway}</p></div></section>
   </article>
   {knowledge ? <section className="quiz-cta"><div><h2>Wissen für deinen Projektalltag</h2><p>Diesen Artikel kannst du jederzeit nachschlagen. Es gibt dazu kein Quiz.</p></div><Link className="button button-light" to={back}>Weitere Themen <ArrowRight size={17} /></Link></section> : <section className="quiz-cta"><div><h2>Alles verstanden?</h2><p>Festige dein Wissen mit {lesson.quiz.length} kurzen Fragen.</p></div><Link className="button button-primary" to={`/lektionen/${lesson.id}/quiz`}>Quiz starten <ArrowRight size={17} /></Link></section>}
+  {relatedContent.length > 0 && <nav className="related-content" aria-label="Passend dazu"><h2>Passend dazu</h2><ul>{relatedContent.map(content => <li key={content.id}><Link to={`/lektionen/${content.id}`}><span>{content.title}</span><ArrowRight size={16} aria-hidden="true" /></Link></li>)}</ul></nav>}
   <aside className="content-sources" aria-label="Quellen"><h2>Grundlage dieses Inhalts</h2><p>Für die RE Academy didaktisch aufbereitet. Beispiele dienen der Veranschaulichung.</p><ul>{lesson.sources.map(source => <li key={`${source.documentId}-${source.locator}`}><strong>{sources.find(s => s.id === source.documentId)?.title}</strong> · {source.locator}</li>)}</ul></aside>
  </div>
 }
