@@ -402,6 +402,10 @@
         "correctAnswerId": "anforderungen-formulieren-q3-0",
         "explanation": "Verschiedene Perspektiven helfen, fachliche Lücken, Umsetzungsrisiken und fehlende Testbarkeit früh zu erkennen."
       }
+    ],
+    "relatedContentIds": [
+      "user-stories",
+      "akzeptanzkriterien"
     ]
   },
   {
@@ -640,107 +644,480 @@
     "id": "user-stories",
     "categoryId": "re-praxis",
     "title": "User Stories und Akzeptanzkriterien",
-    "duration": 8,
+    "duration": 9,
     "status": "available",
     "format": "lesson",
-    "introduction": "Eine User Story verbindet Rolle, Ziel und Nutzen. Akzeptanzkriterien konkretisieren, welches Verhalten die Beteiligten erwarten und prüfen wollen.",
+    "introduction": "User Stories machen Nutzerbedürfnisse besprechbar. Lerne ihren Zweck, passende Formulierungen und Qualitätsmerkmale kennen – und unterscheide Bedarf, Lösung und Akzeptanzkriterien.",
     "sections": [
       {
-        "id": "user-stories-s1",
-        "heading": "Rolle, Ziel und Nutzen formulieren",
+        "id": "user-stories-zweck",
+        "heading": "Wozu dient eine User Story?",
         "paragraphs": [
-          "Ein gebräuchliches Muster lautet: „Als [Rolle] möchte ich [Ziel], um [Nutzen].“ Es lenkt den Blick auf den Bedarf statt nur auf technische Aufgaben.",
-          "Die Story ist ein Anlass zur gemeinsamen Klärung. Kontext, Abhängigkeiten, fachliche Regeln und passende Hinweise ergänzen den kurzen Satz."
+          "Eine User Story beschreibt ein kleines Nutzerbedürfnis mit erkennbarem Nutzen. Sie unterstützt das gemeinsame Verständnis, die Priorisierung und das Gespräch zwischen Fachbereich, Product Owner, RE, Entwicklung und Test.",
+          "Die drei C helfen beim Einordnen: Card steht für die kurze Beschreibung, Conversation für die gemeinsame Klärung und Confirmation für überprüfbare Erwartungen. Ein ausgefüllter Satz allein ist noch keine vollständige Spezifikation."
+        ]
+      },
+      {
+        "id": "user-stories-s1",
+        "heading": "Standardformat: Rolle, Ziel und Nutzen",
+        "paragraphs": [
+          "Das verbreitete Rollenformat lautet: „Als [Rolle] möchte ich [Ziel oder Fähigkeit], um [Nutzen].“ Beispiel: „Als Kundin möchte ich meine offenen Rechnungen einsehen, um fällige Zahlungen rechtzeitig zu erkennen.“",
+          "Die Rolle macht deutlich, wer den Bedarf hat. Das Ziel beschreibt die benötigte Fähigkeit, der Nutzen erklärt das Warum. „Als Entwickler möchte ich eine Tabelle anlegen“ beschreibt zunächst eine Umsetzungstätigkeit; der fachliche Bedarf bleibt offen."
+        ]
+      },
+      {
+        "id": "user-stories-formate",
+        "heading": "Welche Formulierungsvarianten gibt es?",
+        "paragraphs": [
+          "Das Rollenformat kann auch „Als [Rolle] kann ich [Fähigkeit], damit [Nutzen]“ lauten. Die veränderten Wörter machen daraus keine andere Anforderungsart. Eine kurze Aussage wie „Offene Rechnungen einsehen“ kann ebenfalls als Gesprächsnotiz dienen, braucht aber ergänzenden Kontext zu Rolle und Nutzen.",
+          "Eine verwandte, situationsbezogene Variante ist die Job Story: „Wenn [Situation], möchte ich [Ziel oder Motivation], damit [erwartetes Ergebnis].“ Beispiel: „Wenn ich meine Monatszahlungen vorbereite, möchte ich fällige Rechnungen erkennen, damit ich keine Zahlungsfrist verpasse.“ Sie betont die Situation statt einer festen Rolle.",
+          "Wähle die Form, die den Bedarf verständlich macht. Eine User Story, ein vollständiger Use Case und ein Gherkin-Szenario sind keine austauschbaren Formate: Ein Use Case beschreibt einen Ablauf; ein Szenario konkretisiert erwartetes Verhalten, etwa als Akzeptanzkriterium."
+        ]
+      },
+      {
+        "id": "user-stories-invest",
+        "heading": "Eine gute Story erkennen: INVEST",
+        "paragraphs": [
+          "INVEST ist eine Prüfhilfe: Independent – möglichst unabhängig umsetzbar; Negotiable – im Gespräch konkretisierbar; Valuable – mit erkennbarem Nutzen.",
+          "Estimable – ausreichend verstanden, um den Aufwand einzuschätzen; Small – klein genug für den vereinbarten Arbeitsrahmen, in Scrum innerhalb eines Sprints umsetzbar; Testable – mit objektiv überprüfbaren Erwartungen.",
+          "Prüfe am Rechnungsbeispiel: Liefert die Übersicht bereits einen eigenen Nutzen? Sind Datenquelle, Berechtigung und Umfang geklärt? Kann das Team die Arbeit schätzen und anhand der Kriterien testen? Abhängigkeiten werden sichtbar gemacht und möglichst reduziert, nicht nur aus dem Text entfernt. „Verhandelbar“ hebt verbindliche gesetzliche Vorgaben nicht auf."
+        ]
+      },
+      {
+        "id": "user-stories-loesung",
+        "heading": "Woran erkennst du eine vorgegebene Lösung?",
+        "paragraphs": [
+          "Warnsignale sind konkrete Buttons, Bildschirmpositionen, Datenbanktabellen, Frameworks oder technische Komponenten, obwohl ihr Nutzen noch ungeklärt ist. Frage: Welches Problem löst das? Könnte ein anderer Weg dasselbe Ziel erreichen?",
+          "Lösungsnah: „Als Kundin möchte ich rechts oben einen roten Export-Button.“ Bedarfsorientierter: „Als Kundin möchte ich meine Rechnungen außerhalb des Portals weiterverwenden, um sie für meine Buchhaltung abzulegen.“ Ob Download, Export oder ein anderer Weg passt, wird anschließend geklärt.",
+          "Konkrete Vorgaben sind nicht automatisch falsch: Ein verbindliches Dateiformat, ein freigegebenes Design oder eine gesetzliche Vorgabe kann den Lösungsraum begrenzen. Halte die Begründung und die Randbedingung ausdrücklich fest, statt jede Detailangabe pauschal zu verbieten."
         ]
       },
       {
         "id": "user-stories-s2",
-        "heading": "Erwartetes Verhalten konkretisieren",
+        "heading": "Story und Akzeptanzkriterien unterscheiden",
         "paragraphs": [
-          "Akzeptanzkriterien beschreiben Bedingungen, unter denen die Story fachlich akzeptiert werden kann. Kläre Normalfälle, Berechtigungen und relevante Fehlerfälle.",
-          "Für einen Vertragsdownload kann gelten: Eine angemeldete Person sieht nur eigene Verträge; zu jedem verfügbaren Dokument kann eine PDF-Datei geladen werden; fehlt ein Dokument, erscheint eine verständliche Meldung. Die konkreten Regeln sind gemeinsam festzulegen."
+          "Die Story beantwortet vor allem: Wer braucht was und warum? Akzeptanzkriterien beantworten: Welches konkrete Verhalten muss für diese Story unter welchen Bedingungen nachweisbar sein?",
+          "Zur Story „Offene Rechnungen einsehen“ könnte ein Kriterium lauten: „Eine angemeldete Kundin sieht ausschließlich ihre eigenen offenen Rechnungen.“ Weitere Kriterien klären zum Beispiel leere Ergebnisse und fehlende Berechtigungen. Die Story ist der fachliche Rahmen, die Kriterien konkretisieren ihn; sie sind keine Liste technischer Arbeitsschritte."
         ]
       },
       {
         "id": "user-stories-s3",
         "heading": "Gemeinsam verfeinern und prüfen",
         "paragraphs": [
-          "Der Product Owner verantwortet das Product Backlog. RE unterstützt die Analyse und Beschreibung; Entwicklung, UI/UX und Test bringen ihre Perspektiven ein.",
-          "Prüfe, ob die Story überschaubar ist, Nutzen liefert und mit den vereinbarten Kriterien geprüft werden kann. Akzeptanzkriterien einer Story ersetzen nicht die übergreifende Definition of Done."
+          "Der Product Owner verantwortet das Product Backlog. RE unterstützt Analyse und Beschreibung; Entwicklung, UI/UX und Test bringen ihre Perspektiven ein. Prüft gemeinsam Bedarf, INVEST, Randbedingungen und Akzeptanzkriterien.",
+          "Akzeptanzkriterien einer Story ersetzen nicht die übergreifende Definition of Done. Die verlinkten Vertiefungen zeigen, wie du Kriterien überprüfbar formulierst und zu große Stories sinnvoll teilst."
         ]
       }
     ],
     "example": {
-      "title": "Eine Rechnung herunterladen",
-      "text": "„Als Kundin möchte ich meine Rechnung herunterladen, um sie digital ablegen zu können.“ Dazu werden Berechtigung, PDF-Format, vorhandene Rechnungen und Fehlermeldungen vereinbart. Ein Test prüft zusätzlich, dass eine andere Kundin diese Rechnung nicht abrufen kann."
+      "title": "Vom Button-Wunsch zur verständlichen Story",
+      "text": "Aus „Wir brauchen einen roten Rechnungsbutton“ wird nach Klärung: „Als Kundin möchte ich meine offenen Rechnungen einsehen, um fällige Zahlungen rechtzeitig zu erkennen.“ Das Team prüft mit INVEST, ob Datenquelle, Umfang und Berechtigung ausreichend verstanden sind. Ein Akzeptanzkriterium legt fest, dass nur eigene offene Rechnungen sichtbar sind. Die Gestaltung des Zugangs wird mit UI/UX abgestimmt."
     },
-    "takeaway": "Die Story erklärt das Bedürfnis. Akzeptanzkriterien machen das erwartete Verhalten konkret und prüfbar.",
+    "takeaway": "Eine gute Story macht Bedarf und Nutzen besprechbar. Formulierung, INVEST und begründete Randbedingungen helfen bei der Qualität; Akzeptanzkriterien konkretisieren das prüfbare Verhalten.",
     "sources": [
       {
         "documentId": "cookbook",
-        "locator": "Was ist eine User Story?; Bestandteile; Akzeptanzkriterien; Beteiligte Rollen"
+        "locator": "User Stories; Akzeptanzkriterien; INVEST-Prinzip. Redaktionell ergänzt: drei C, Job Story und Erkennen vorweggenommener Lösungen."
       }
     ],
     "quiz": [
       {
         "id": "user-stories-q1",
-        "prompt": "Was gehört zum gebräuchlichen Story-Muster?",
+        "prompt": "Wozu dient eine User Story in erster Linie?",
         "options": [
           {
             "id": "user-stories-q1-0",
-            "text": "Rolle, Ziel und Nutzen."
+            "text": "Alle technischen Umsetzungsschritte endgültig festzulegen."
           },
           {
             "id": "user-stories-q1-1",
-            "text": "Nur eine technische Ticketnummer."
+            "text": "Ein Nutzerbedürfnis mit Nutzen verständlich zu machen und gemeinsam zu klären."
           },
           {
             "id": "user-stories-q1-2",
-            "text": "Ausschließlich ein Lieferdatum."
+            "text": "Den fachlichen Austausch durch eine kurze Vorlage zu ersetzen."
           }
         ],
-        "correctAnswerId": "user-stories-q1-0",
-        "explanation": "Die Nutzerperspektive und der erwartete Nutzen schaffen fachlichen Kontext."
+        "correctAnswerId": "user-stories-q1-1",
+        "explanation": "Eine Story ist eine Grundlage für das Gespräch über Rolle, Bedarf und Nutzen. Sie ist kein Ersatz für die gemeinsame Klärung."
       },
       {
         "id": "user-stories-q2",
-        "prompt": "Welches Akzeptanzkriterium ist konkret prüfbar?",
+        "prompt": "Welche Aussage passt zur Abgrenzung von Story und Akzeptanzkriterien?",
         "options": [
           {
+            "id": "user-stories-q2-0",
+            "text": "Beide sind ausschließlich technische Aufgabenlisten."
+          },
+          {
             "id": "user-stories-q2-1",
-            "text": "Das Portal ist toll."
+            "text": "Akzeptanzkriterien nennen nur den allgemeinen Nutzen."
           },
           {
             "id": "user-stories-q2-2",
-            "text": "Die Funktion ist irgendwie fertig."
-          },
-          {
-            "id": "user-stories-q2-0",
-            "text": "Eine angemeldete Person kann nur ihre eigenen Rechnungen herunterladen."
+            "text": "Die Story beschreibt Bedarf und Nutzen; Kriterien konkretisieren überprüfbares Verhalten."
           }
         ],
-        "correctAnswerId": "user-stories-q2-0",
-        "explanation": "Die Berechtigungsregel lässt sich mit eigenen und fremden Rechnungen überprüfen."
+        "correctAnswerId": "user-stories-q2-2",
+        "explanation": "Die Story gibt den fachlichen Rahmen. Akzeptanzkriterien machen erwartete Ergebnisse und Bedingungen konkret."
       },
       {
         "id": "user-stories-q3",
-        "prompt": "Ersetzen die Akzeptanzkriterien einer Story die Definition of Done?",
+        "prompt": "Welche Aussage zu INVEST ist richtig?",
         "options": [
           {
-            "id": "user-stories-q3-2",
-            "text": "Ja, wenn die Story kurz genug ist."
-          },
-          {
             "id": "user-stories-q3-0",
-            "text": "Nein, beide beschreiben unterschiedliche, ergänzende Qualitätsaspekte."
+            "text": "Eine Story sollte Nutzen liefern, überschaubar und objektiv prüfbar sein."
           },
           {
             "id": "user-stories-q3-1",
-            "text": "Ja, übergreifende Qualitätsmaßstäbe sind dann überflüssig."
+            "text": "Eine Story muss unabhängig von ihrer Größe alle Wünsche abdecken."
+          },
+          {
+            "id": "user-stories-q3-2",
+            "text": "Eine Story ist gut, sobald sie das Wort „Als“ enthält."
           }
         ],
         "correctAnswerId": "user-stories-q3-0",
-        "explanation": "Story-Kriterien konkretisieren das fachliche Verhalten; die Definition of Done gilt für die Qualität des Inkrements."
+        "explanation": "INVEST betrachtet Unabhängigkeit, Verhandelbarkeit, Nutzen, Schätzbarkeit, Größe und Testbarkeit. Ein Satzmuster allein garantiert keine Qualität."
+      },
+      {
+        "id": "user-stories-formate-q1",
+        "prompt": "Wann ist eine Job Story besonders hilfreich?",
+        "options": [
+          {
+            "id": "user-stories-formate-q1-0",
+            "text": "Wenn jede technische Lösung schon verbindlich feststeht."
+          },
+          {
+            "id": "user-stories-formate-q1-1",
+            "text": "Wenn die konkrete Nutzungssituation den Bedarf besonders gut erklärt."
+          },
+          {
+            "id": "user-stories-formate-q1-2",
+            "text": "Wenn der erwartete Nutzen nicht beschrieben werden soll."
+          }
+        ],
+        "correctAnswerId": "user-stories-formate-q1-1",
+        "explanation": "Die Job Story strukturiert Situation, Motivation und erwartetes Ergebnis. Sie ergänzt die rollenbezogene Sicht."
+      },
+      {
+        "id": "user-stories-loesung-q1",
+        "prompt": "Eine Story fordert einen roten Button rechts oben, der Nutzen ist unklar. Was tust du zuerst?",
+        "options": [
+          {
+            "id": "user-stories-loesung-q1-0",
+            "text": "Die Position als fachliches Ziel übernehmen."
+          },
+          {
+            "id": "user-stories-loesung-q1-1",
+            "text": "Sämtliche konkreten Vorgaben grundsätzlich löschen."
+          },
+          {
+            "id": "user-stories-loesung-q1-2",
+            "text": "Problem und Nutzen erfragen und begründete Randbedingungen klären."
+          }
+        ],
+        "correctAnswerId": "user-stories-loesung-q1-2",
+        "explanation": "Die Detailvorgabe kann eine verfrühte Lösung sein. Kläre zuerst den Bedarf und prüfe, ob es einen verbindlichen Grund für die Vorgabe gibt."
+      }
+    ],
+    "relatedContentIds": [
+      "akzeptanzkriterien",
+      "user-stories-schneiden",
+      "anforderungen-formulieren"
+    ]
+  },
+  {
+    "id": "akzeptanzkriterien",
+    "categoryId": "re-praxis",
+    "title": "Überprüfbare Akzeptanzkriterien formulieren",
+    "duration": 7,
+    "status": "available",
+    "format": "lesson",
+    "introduction": "Aus einer verständlichen Story werden konkrete Erwartungen. Formuliere Kriterien als prüfbare Regeln oder Szenarien und berücksichtige auch Grenzen und Fehlerfälle.",
+    "sections": [
+      {
+        "id": "akzeptanzkriterien-s1",
+        "heading": "Was ein Akzeptanzkriterium leisten soll",
+        "paragraphs": [
+          "Ein Akzeptanzkriterium beschreibt eine beobachtbare Bedingung für die fachliche Akzeptanz einer Story. Es macht klar, was unter definierten Voraussetzungen herauskommen soll. Es ist weder die Story selbst noch ein technischer Implementierungsplan.",
+          "Zur Story „Als Kundin möchte ich meine Rechnungen einsehen, um fällige Zahlungen zu erkennen“ vereinbart ihr zum Beispiel Regeln für sichtbare Rechnungen, Berechtigungen und leere Ergebnisse. Die Kriterien werden mit Fachbereich, Entwicklung und Test abgestimmt."
+        ]
+      },
+      {
+        "id": "akzeptanzkriterien-s2",
+        "heading": "Formulierungsweg 1: regelbasierte Checkliste",
+        "paragraphs": [
+          "Formuliere pro Kriterium eine klare Regel mit Kontext und erwarteter Reaktion. Ein Satzmuster ist: „Wenn [Bedingung oder Auslöser], dann [beobachtbares Ergebnis].“ Eine Checkliste darf auch direkte Regeln wie „Die Übersicht zeigt nur offene Rechnungen der angemeldeten Kundin“ enthalten.",
+          "Weitere Regeln: „Liegen keine offenen Rechnungen vor, zeigt die Übersicht die Meldung ,Keine offenen Rechnungen‘.“ Und: „Fordert eine angemeldete Kundin eine fremde Rechnung an, wird der Zugriff verweigert und es werden keine Rechnungsdaten ausgegeben.“ Die Formulierungen beschreiben Ergebnisse, keine Datenbankabfragen oder Programmierschritte."
+        ]
+      },
+      {
+        "id": "akzeptanzkriterien-s3",
+        "heading": "Formulierungsweg 2: szenariobasiert",
+        "paragraphs": [
+          "Ein Szenario trennt Vorbedingung, Auslöser und Ergebnis: Angenommen – Wenn – Dann; auf Englisch Given – When – Then. Beschreibe jeweils einen konkreten fachlichen Fall. Der Wissensartikel zu Gherkin vertieft die Notation ohne Quiz.",
+          "Beispiel: „Angenommen Kundin A ist angemeldet, besitzt eine offene Rechnung und eine weitere offene Rechnung gehört Kundin B. Wenn A die Rechnungsübersicht aufruft, dann sieht A ihre offene Rechnung und keine Rechnung von B.“",
+          "Regelbasierte Kriterien fassen allgemeine Erwartungen kompakt zusammen; Szenarien machen bestimmte Kombinationen und Ausnahmen anschaulich. Beide sind gültig und können sich ergänzen. Auch ein gutes Szenario wird nicht ohne implementierte Testschritte automatisch ausgeführt."
+        ]
+      },
+      {
+        "id": "akzeptanzkriterien-s4",
+        "heading": "Messbare Ergebnisse statt vager Wertungen",
+        "paragraphs": [
+          "„Die Übersicht lädt schnell“ ist nicht eindeutig überprüfbar. Ein konkretes Lernbeispiel lautet: „Bei bis zu 100 offenen Rechnungen ist die erste Ergebnisseite unter den vereinbarten Last- und Netzwerkbedingungen innerhalb von zwei Sekunden nach dem Aufruf sichtbar.“ Grenzwert und Messbedingungen werden fachlich vereinbart.",
+          "Prüfe jedes Kriterium: Sind die Voraussetzungen bekannt? Ist das Ergebnis beobachtbar? Sind Daten, Grenzwerte und relevante Ausnahmen eindeutig? Können zwei Personen anhand derselben Testdaten zum selben Urteil kommen?"
+        ]
+      },
+      {
+        "id": "akzeptanzkriterien-s5",
+        "heading": "Normalfall, Grenzen und Fehlerfälle",
+        "paragraphs": [
+          "Prüfe neben dem erfolgreichen Ablauf fehlende Berechtigungen, leere Daten, ungültige Eingaben und Ausfälle angebundener Systeme. Welche Fälle relevant sind, hängt von der Story und ihren Risiken ab.",
+          "Akzeptanzkriterien ergänzen die Definition of Done, ersetzen sie aber nicht. Übergreifende Qualitätsmaßstäbe bleiben gültig. Allgemeine Regeln zu eindeutigen Anforderungen findest du in „Gute Anforderungen formulieren“; hier geht es um die Anwendung auf eine konkrete Story."
+        ]
+      }
+    ],
+    "example": {
+      "title": "Eine Story, zwei Ausdrucksformen",
+      "text": "Story: Eine Kundin will offene Rechnungen erkennen. Regel: „Die Übersicht zeigt nur ihre eigenen offenen Rechnungen.“ Passendes Szenario: Angenommen A und B haben je eine offene Rechnung und A ist angemeldet. Wenn A die Übersicht öffnet, dann ist nur die Rechnung von A sichtbar. Ein weiterer Fall prüft die Meldung bei leerem Ergebnis. Beide Ausdrucksformen konkretisieren denselben Bedarf."
+    },
+    "takeaway": "Formuliere Bedingungen und beobachtbare Ergebnisse als Regeln oder konkrete Szenarien. Vereinbare Messbedingungen und prüfe relevante Normal-, Grenz- und Fehlerfälle.",
+    "sources": [
+      {
+        "documentId": "cookbook",
+        "locator": "Bestandteile einer User Story; Beispiele für Akzeptanzkriterien; Given–When–Then. Redaktionell ergänzt: Vergleich der Formulierungswege und Qualitätsprüfung."
+      }
+    ],
+    "relatedContentIds": [
+      "user-stories",
+      "gherkin",
+      "anforderungen-formulieren"
+    ],
+    "quiz": [
+      {
+        "id": "akzeptanzkriterien-q1",
+        "prompt": "Welches Kriterium lässt sich am eindeutigsten prüfen?",
+        "options": [
+          {
+            "id": "akzeptanzkriterien-q1-0",
+            "text": "Die Übersicht ist gut verständlich."
+          },
+          {
+            "id": "akzeptanzkriterien-q1-1",
+            "text": "Die Daten erscheinen möglichst schnell."
+          },
+          {
+            "id": "akzeptanzkriterien-q1-2",
+            "text": "Ohne offene Rechnungen erscheint die Meldung „Keine offenen Rechnungen“."
+          }
+        ],
+        "correctAnswerId": "akzeptanzkriterien-q1-2",
+        "explanation": "Ein definierter Ausgangsfall und eine konkrete Meldung ermöglichen eine eindeutige fachliche Prüfung."
+      },
+      {
+        "id": "akzeptanzkriterien-q2",
+        "prompt": "Was fehlt bei „Die Übersicht lädt innerhalb von zwei Sekunden“ für eine belastbare Messung?",
+        "options": [
+          {
+            "id": "akzeptanzkriterien-q2-0",
+            "text": "Vereinbarte Datenmenge, Last, Netzwerkbedingungen und Messpunkte."
+          },
+          {
+            "id": "akzeptanzkriterien-q2-1",
+            "text": "Die Lieblingsfarbe des Entwicklungsteams."
+          },
+          {
+            "id": "akzeptanzkriterien-q2-2",
+            "text": "Ein technischer Tabellenname statt des erwarteten Verhaltens."
+          }
+        ],
+        "correctAnswerId": "akzeptanzkriterien-q2-0",
+        "explanation": "Die Zeitgrenze braucht Kontext. Sonst können unterschiedliche Tests widersprüchliche Ergebnisse liefern."
+      },
+      {
+        "id": "akzeptanzkriterien-q3",
+        "prompt": "Welcher zusätzliche Fall ist für eine Rechnungsübersicht besonders relevant?",
+        "options": [
+          {
+            "id": "akzeptanzkriterien-q3-0",
+            "text": "Ob das Team für jede Rechnung eine neue Story anlegt."
+          },
+          {
+            "id": "akzeptanzkriterien-q3-1",
+            "text": "Ob eine angemeldete Person fremde Rechnungen abrufen kann."
+          },
+          {
+            "id": "akzeptanzkriterien-q3-2",
+            "text": "Ob die Kriterien möglichst viele Fachbegriffe enthalten."
+          }
+        ],
+        "correctAnswerId": "akzeptanzkriterien-q3-1",
+        "explanation": "Der Zugriff auf fremde Daten ist ein wichtiger Berechtigungsfall. Er muss mit einem eindeutig erwarteten Ergebnis geprüft werden."
+      },
+      {
+        "id": "akzeptanzkriterien-q4",
+        "prompt": "Welche Aussage zu Regeln und Szenarien ist richtig?",
+        "options": [
+          {
+            "id": "akzeptanzkriterien-q4-0",
+            "text": "Nur Szenarien können überprüfbare Erwartungen ausdrücken."
+          },
+          {
+            "id": "akzeptanzkriterien-q4-1",
+            "text": "Regeln beschreiben immer die technische Implementierung."
+          },
+          {
+            "id": "akzeptanzkriterien-q4-2",
+            "text": "Beide können prüfbar sein; Szenarien konkretisieren Vorbedingung, Auslöser und Ergebnis für einen Fall."
+          }
+        ],
+        "correctAnswerId": "akzeptanzkriterien-q4-2",
+        "explanation": "Prüfbarkeit hängt vom Inhalt ab. Allgemeine Regeln und konkrete Szenarien können sich sinnvoll ergänzen."
+      }
+    ]
+  },
+  {
+    "id": "user-stories-schneiden",
+    "categoryId": "re-praxis",
+    "title": "Zu große User Stories sinnvoll teilen",
+    "duration": 7,
+    "status": "available",
+    "format": "lesson",
+    "introduction": "Teile eine große Story in kleine, nutzbare Schritte. Jeder Teil soll einen erkennbaren fachlichen Nutzen behalten und separat überprüfbar sein.",
+    "sections": [
+      {
+        "id": "user-stories-schneiden-s1",
+        "heading": "Wann ist eine Story zu groß?",
+        "paragraphs": [
+          "Warnzeichen sind mehrere unabhängige Nutzerziele, viele fachliche Varianten, unklare Regeln oder ein Umfang, den das Team im vereinbarten Arbeitsrahmen nicht abschließen kann. In Scrum sollte eine Story innerhalb eines Sprints fertig werden können.",
+          "Kläre zuerst, ob der Umfang zu groß oder das Verständnis noch zu gering ist. Fehlende Informationen lassen sich nicht allein dadurch lösen, dass ein Ticket in kleinere Überschriften zerlegt wird."
+        ]
+      },
+      {
+        "id": "user-stories-schneiden-s2",
+        "heading": "Vertikal statt nach technischen Schichten",
+        "paragraphs": [
+          "Ein vertikaler Schnitt umfasst die für einen kleinen fachlichen Nutzen nötigen Teile – gegebenenfalls Oberfläche, Logik und Datenzugriff. Beispiel: Eigene offene Rechnungen in einer einfachen Übersicht sehen.",
+          "„Datenbank bauen“, „Backend bauen“ und „Frontend bauen“ sind dagegen technische Teilaufgaben. Sie können innerhalb einer Story sinnvoll sein, liefern für sich aber noch nicht die benötigte Rechnungsübersicht. Sichtbare technische Vorarbeiten sind möglich, werden jedoch nicht künstlich als fertiger Nutzernutzen ausgegeben."
+        ]
+      },
+      {
+        "id": "user-stories-schneiden-s3",
+        "heading": "Sinnvolle Schnittmuster wählen",
+        "paragraphs": [
+          "Nach Nutzerhandlungen: Rechnungen ansehen, eine Rechnung herunterladen und Rechnungen filtern sind unterschiedliche Fähigkeiten. Nach fachlichen Varianten: Zunächst einen begrenzten, vereinbarten Fall unterstützen und weitere Regeln später ergänzen, sofern bereits ein sinnvoll nutzbares Ergebnis entsteht.",
+          "Nach Datenumfang oder Kanal: Erst einen relevanten Datentyp oder Nutzungskanal abdecken, wenn die verbleibende Funktion einen eigenen Nutzen liefert. Ein einfacher durchgängiger Ablauf kann vor Komfortfunktionen kommen. Wichtige Fehlerbehandlung, Berechtigungen, Datenschutz und verbindliche Qualität dürfen nicht als angeblich optionale Extras entfallen."
+        ]
+      },
+      {
+        "id": "user-stories-schneiden-s4",
+        "heading": "Am Beispiel schneiden und den Schnitt prüfen",
+        "paragraphs": [
+          "Zu groß: „Als Kundin möchte ich meine Rechnungen verwalten, um Zahlungen vorzubereiten und Belege abzulegen.“ Ein möglicher Schnitt: 1. Eigene offene Rechnungen einsehen. 2. Eine eigene verfügbare Rechnung herunterladen. 3. Eigene Rechnungen nach Fälligkeit filtern.",
+          "Für jeden Teil werden passende Akzeptanzkriterien vereinbart. Prüfe Nutzen, eigenständige Testbarkeit, Schätzbarkeit und Abhängigkeiten. Ein Download braucht etwa eine ausgewählte Rechnung und einen sicheren Zugriff; vorhandene Funktionen können wiederverwendet werden. „Möglichst unabhängig“ bedeutet nicht, Abhängigkeiten zu verschweigen.",
+          "Wenn eine technische Unsicherheit eine Schätzung verhindert, kann eine zeitlich begrenzte Untersuchung mit klarer Fragestellung und erwartetem Erkenntnisgewinn helfen. Das Ergebnis ist Wissen für die Planung, keine bereits fertiggestellte Nutzerfunktion."
+        ]
+      }
+    ],
+    "example": {
+      "title": "Ein kleiner Schritt mit echtem Nutzen",
+      "text": "Statt zuerst nur eine Tabelle und später nur einen Bildschirm zu liefern, setzt das Team eine einfache Übersicht eigener offener Rechnungen vollständig um. Sie berücksichtigt Berechtigungen und leere Ergebnisse. Download und zusätzliche Filter folgen als separat prüfbare Fähigkeiten. Dadurch lässt sich früher Rückmeldung zum tatsächlichen Nutzen einholen."
+    },
+    "takeaway": "Schneide nach kleinen fachlichen Fähigkeiten und nutzbaren Varianten. Technische Schichten sind Aufgaben; jeder Story-Teil braucht eigenen Nutzen, passende Kriterien und die nötige Qualität.",
+    "sources": [
+      {
+        "documentId": "cookbook",
+        "locator": "Wie schneidet man ein Epic in User Stories?; INVEST; Abhängigkeiten. Redaktionell ergänzt: vertikale Schnitte, Qualitätsgrenzen und Untersuchungsaufgaben."
+      }
+    ],
+    "relatedContentIds": [
+      "user-stories",
+      "akzeptanzkriterien",
+      "initiative-epic-story",
+      "story-mapping"
+    ],
+    "quiz": [
+      {
+        "id": "user-stories-schneiden-q1",
+        "prompt": "Welcher Schnitt liefert am ehesten einen eigenständigen fachlichen Nutzen?",
+        "options": [
+          {
+            "id": "user-stories-schneiden-q1-0",
+            "text": "Zuerst nur die neue Datenbanktabelle anlegen."
+          },
+          {
+            "id": "user-stories-schneiden-q1-1",
+            "text": "Eine einfache Übersicht eigener offener Rechnungen vollständig nutzbar machen."
+          },
+          {
+            "id": "user-stories-schneiden-q1-2",
+            "text": "Zuerst sämtliche Buttons ohne Datenverarbeitung zeichnen."
+          }
+        ],
+        "correctAnswerId": "user-stories-schneiden-q1-1",
+        "explanation": "Ein vertikaler Schnitt liefert eine kleine Fähigkeit über die nötigen technischen Schichten hinweg."
+      },
+      {
+        "id": "user-stories-schneiden-q2",
+        "prompt": "Was darf beim Verkleinern der Rechnungsübersicht nicht entfallen?",
+        "options": [
+          {
+            "id": "user-stories-schneiden-q2-0",
+            "text": "Ein später geplanter Komfortfilter."
+          },
+          {
+            "id": "user-stories-schneiden-q2-1",
+            "text": "Eine zusätzliche Exportvariante ohne Startbedarf."
+          },
+          {
+            "id": "user-stories-schneiden-q2-2",
+            "text": "Die erforderliche Prüfung, dass nur eigene Rechnungen sichtbar sind."
+          }
+        ],
+        "correctAnswerId": "user-stories-schneiden-q2-2",
+        "explanation": "Notwendige Berechtigungen und verbindliche Qualitätsanforderungen gelten auch für kleine Lieferumfänge."
+      },
+      {
+        "id": "user-stories-schneiden-q3",
+        "prompt": "Wie lassen sich „Rechnungen ansehen, herunterladen und filtern“ häufig sinnvoll teilen?",
+        "options": [
+          {
+            "id": "user-stories-schneiden-q3-0",
+            "text": "In kleine fachliche Fähigkeiten mit jeweils passenden Akzeptanzkriterien."
+          },
+          {
+            "id": "user-stories-schneiden-q3-1",
+            "text": "Ausschließlich in Frontend, Backend und Datenbank als Nutzer-Stories."
+          },
+          {
+            "id": "user-stories-schneiden-q3-2",
+            "text": "In drei Tickets mit identischem Umfang und ohne eigene Prüfung."
+          }
+        ],
+        "correctAnswerId": "user-stories-schneiden-q3-0",
+        "explanation": "Unterschiedliche Nutzerhandlungen bieten einen möglichen Schnitt. Jeder Teil braucht einen erkennbaren Nutzen und eigene Kriterien."
+      },
+      {
+        "id": "user-stories-schneiden-q4",
+        "prompt": "Das Team kann wegen einer unklaren Schnittstelle nicht schätzen. Was hilft?",
+        "options": [
+          {
+            "id": "user-stories-schneiden-q4-0",
+            "text": "Die Unsicherheit aus der Storybeschreibung löschen."
+          },
+          {
+            "id": "user-stories-schneiden-q4-1",
+            "text": "Die offene Frage gezielt klären, gegebenenfalls mit einer zeitlich begrenzten Untersuchung."
+          },
+          {
+            "id": "user-stories-schneiden-q4-2",
+            "text": "Die Story unabhängig vom Umfang als klein einstufen."
+          }
+        ],
+        "correctAnswerId": "user-stories-schneiden-q4-1",
+        "explanation": "Unsicherheit braucht Erkenntnisgewinn. Kleine Titel allein machen Arbeit weder verständlich noch schätzbar."
       }
     ]
   },
@@ -1713,6 +2090,10 @@
         "correctAnswerId": "initiative-epic-story-q3-0",
         "explanation": "Sichtbare Abhängigkeiten ermöglichen eine realistische Planung."
       }
+    ],
+    "relatedContentIds": [
+      "user-stories",
+      "user-stories-schneiden"
     ]
   },
   {
